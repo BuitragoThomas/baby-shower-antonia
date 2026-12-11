@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baby Shower de Antonia — Confirmación y Regalos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-decor bg-decor-top" aria-hidden="true"></div>
+  <div class="bg-decor bg-decor-bottom" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="hero-card">
+      <div class="stars" aria-hidden="true">✦ ★ ✦</div>
+      <p class="hero-kicker">BABY</p>
+      <h1 class="hero-script">Shower</h1>
+      <p class="hero-subtitle">Acompáñanos a celebrar la llegada de nuestra hija</p>
+      <h2 class="hero-name">Antonia</h2>
+
+      <div class="event-pill">
+        <span>Sábado 9 de enero · 3:00 p.m.</span>
+        <small>Cra 69d #24a-81 · Conjunto Residencial Torres de Alba</small>
+      </div>
+    </header>
+
+    <section class="cover-card" aria-label="Información del cover">
+      <div class="cover-badge">Cover del evento</div>
+      <h3>Pañales y pañitos húmedos</h3>
+      <p>
+        <strong>Marcas y tipo:</strong> Winny o Pampers, únicamente en versión
+        <strong>hipoalergénica y sin fragancia (sin olor)</strong>.
+      </p>
+    </section>
+
+    <section class="card" id="form-section">
+      <h3 class="section-title">Confirma tu asistencia</h3>
+
+      <form id="rsvp-form" novalidate>
+        <div class="field">
+          <label for="nombre">Tu nombre completo <span class="req">*</span></label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            placeholder="Ej. Laura Camila Gómez"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <span class="label-text">¿Podrás acompañarnos? <span class="req">*</span></span>
+          <div class="toggle-grid">
+            <label class="toggle-option">
+              <input type="radio" name="asiste" value="Sí" required />
+              <span>¡Sí, allá estaré!</span>
+            </label>
+            <label class="toggle-option">
+              <input type="radio" name="asiste" value="No" />
+              <span>No podré asistir</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="bloque-no-asiste" class="hidden fade-in">
+          <p class="helper-note">
+            Lamentamos que no puedas venir, pero agradecemos mucho que nos avises.
+          </p>
+          <button type="button" id="btn-enviar-no" class="btn btn-primary full-width">
+            Enviar confirmación
+          </button>
+        </div>
+
+        <div id="bloque-si-asiste" class="hidden fade-in">
+          <div class="field">
+            <span class="label-text">¿Con quien vienes? <span class="req">*</span></span>
+            <div class="toggle-grid three-cols">
+              <label class="toggle-option">
+                <input type="radio" name="modalidad" value="Solo" />
+                <span>Solo/a</span>
+              </label>
+              <label class="toggle-option">
+                <input type="radio" name="modalidad" value="En pareja" />
+                <span>En pareja</span>
+              </label>
+              <label class="toggle-option">
+                <input type="radio" name="modalidad" value="En familia" />
+                <span>En familia</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="bloque-num-familia" class="field hidden fade-in">
+            <label for="num-acompanantes">
+              ¿Cuántas personas vienen contigo? (sin incluirte) <span class="req">*</span>
+            </label>
+            <input
+              type="number"
+              id="num-acompanantes"
+              min="1"
+              max="15"
+              placeholder="Ej. 3"
+            />
+          </div>
+
+          <div id="contenedor-acompanantes" class="companions-box hidden fade-in"></div>
+
+          <hr class="divider" />
+
+          <div class="field">
+            <span class="label-text">Regalo para Antonia <span class="req">*</span></span>
+            <p class="helper-note">
+              Para evitar regalos repetidos y asegurarnos de que Antonia aproveche todo,
+              elige una de estas dos opciones:
+            </p>
+            <div class="toggle-grid">
+              <button type="button" class="choice-btn" id="btn-modo-ruleta" data-modo="ruleta">
+                <span class="choice-icon">🎡</span>
+                <strong>Ruleta de regalos</strong>
+                <small>Deja que la suerte elija una categoría disponible</small>
+              </button>
+              <button type="button" class="choice-btn" id="btn-modo-ya-compre" data-modo="ya_compre">
+                <span class="choice-icon">🎁</span>
+                <strong>Ya le compré regalo</strong>
+                <small>Registra qué compraste para que nadie lo repita</small>
+              </button>
+            </div>
+          </div>
+
+          <div id="panel-ruleta" class="gift-panel hidden fade-in">
+            <div class="wheel-wrapper">
+              <div class="wheel-pointer" aria-hidden="true">▼</div>
+              <canvas id="wheel-canvas" width="320" height="320"></canvas>
+              <div class="wheel-center-dot" aria-hidden="true">★</div>
+            </div>
+
+            <p class="helper-note center">
+              Al girar la ruleta se asignará tu categoría y quedará registrada tu confirmación
+              automáticamente (un solo intento por grupo).
+            </p>
+
+            <button type="button" id="btn-girar" class="btn btn-primary full-width">
+              Girar ruleta y confirmar asistencia
+            </button>
+          </div>
+
+          <div id="panel-ya-compre" class="gift-panel hidden fade-in">
+            <div class="field">
+              <label for="regalo-comprado">¿Qué regalo compraste? <span class="req">*</span></label>
+              <input
+                type="text"
+                id="regalo-comprado"
+                placeholder="Ej. Conjunto de algodón, cobija tejida, tina..."
+              />
+            </div>
+
+            <div class="field">
+              <label for="detalle-comprado">Talla o detalle (si aplica)</label>
+              <input
+                type="text"
+                id="detalle-comprado"
+                placeholder="Ej. Talla 3–6 meses / Color rosado"
+              />
+            </div>
+
+            <p class="helper-note">
+              Este artículo aparecerá de forma <strong>anónima</strong> en la lista de abajo
+              para que otros invitados no compren lo mismo.
+            </p>
+
+            <button type="button" id="btn-enviar-comprado" class="btn btn-primary full-width">
+              Confirmar asistencia y registrar regalo
+            </button>
+          </div>
+        </div>
+
+        <p id="form-error" class="error-msg hidden" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="resultado-card" class="card result-card hidden fade-in" aria-live="polite">
+      <div class="result-icon" id="res-icon">🎀</div>
+      <h3 class="section-title" id="res-titulo">¡Confirmación guardada!</h3>
+      <p id="res-mensaje" class="result-text"></p>
+
+      <div id="res-regalo-box" class="result-gift-box hidden">
+        <span class="result-gift-label" id="res-regalo-etiqueta">Tu regalo asignado</span>
+        <strong id="res-regalo-nombre"></strong>
+        <p id="res-regalo-detalle"></p>
+      </div>
+
+      <div id="res-cover-recordatorio" class="mini-cover hidden">
+        <strong>Recuerda el cover:</strong> Pañales y pañitos húmedos Winny o Pampers
+        (únicamente versión hipoalergénica y sin fragancia).
+      </div>
+
+      <p class="screenshot-tip">
+        Puedes tomar una captura de pantalla para guardar este resumen.
+      </p>
+    </section>
+
+    <section class="card live-list-card">
+      <div class="live-header">
+        <div>
+          <h3 class="section-title no-margin">Regalos ya confirmados</h3>
+          <p class="live-subtitle">Lista anónima en vivo para evitar repetidos</p>
+        </div>
+        <button type="button" id="btn-refrescar" class="btn-icon" title="Actualizar lista">
+          ↻ Actualizar
+        </button>
+      </div>
+
+      <ul id="lista-cubiertos" class="covered-list">
+        <li class="empty-state">Cargando lista en vivo...</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <p>Con mucho amor, la familia de Antonia ♥</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
