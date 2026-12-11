@@ -30,7 +30,6 @@ body {
   padding: 20px 14px 40px;
 }
 
-/* Fondo suave tipo acuarela */
 .bg-decor {
   position: fixed;
   width: 360px;
@@ -62,7 +61,6 @@ body {
   gap: 18px;
 }
 
-/* Encabezado estilo invitación */
 .hero-card {
   background: linear-gradient(180deg, var(--mauve) 0%, #a5626d 100%);
   color: var(--white);
@@ -160,7 +158,6 @@ body {
   color: var(--text);
 }
 
-/* Tarjetas generales */
 .card {
   background: var(--white);
   border-radius: 24px;
@@ -180,7 +177,6 @@ body {
   margin-bottom: 2px;
 }
 
-/* Campos */
 .field {
   margin-bottom: 16px;
 }
@@ -217,7 +213,6 @@ input:focus {
   box-shadow: 0 0 0 3px rgba(178, 112, 123, 0.16);
 }
 
-/* Botones tipo radio */
 .toggle-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -258,7 +253,6 @@ input:focus {
   box-shadow: 0 4px 12px rgba(178, 112, 123, 0.28);
 }
 
-/* Acompañantes */
 .companions-box {
   background: var(--cream);
   border: 1px solid var(--border);
@@ -287,7 +281,6 @@ input:focus {
   text-align: center;
 }
 
-/* Botones de elección de modalidad de regalo */
 .choice-btn {
   display: flex;
   flex-direction: column;
@@ -324,13 +317,11 @@ input:focus {
   box-shadow: 0 0 0 2px rgba(178, 112, 123, 0.2);
 }
 
-/* Paneles de regalo */
 .gift-panel {
   margin-top: 16px;
   padding-top: 10px;
 }
 
-/* Ruleta */
 .wheel-wrapper {
   position: relative;
   width: 310px;
@@ -378,7 +369,6 @@ input:focus {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-/* Botones principales */
 .btn {
   border: none;
   border-radius: 14px;
@@ -413,7 +403,6 @@ input:focus {
   width: 100%;
 }
 
-/* Error */
 .error-msg {
   margin-top: 12px;
   padding: 10px 14px;
@@ -425,7 +414,6 @@ input:focus {
   text-align: center;
 }
 
-/* Resultado */
 .result-card {
   text-align: center;
   border: 2px solid var(--mauve);
@@ -484,7 +472,6 @@ input:focus {
   color: var(--text-muted);
 }
 
-/* Lista en vivo */
 .live-header {
   display: flex;
   align-items: center;
@@ -559,7 +546,6 @@ input:focus {
   padding-top: 6px;
 }
 
-/* Utilidades */
 .hidden {
   display: none !important;
 }
